@@ -863,85 +863,35 @@ body, .page, .accordion-item, .accordion-header, h1, h2 { transition: all 0.5s e
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-
-<audio id="bgmAudio" loop>
-  <source src="Xshotshop.mp3" type="audio/mpeg">
-</audio>
-
-<div class="float-shape star" style="top:10%; left:8%; animation-delay:0s;">★</div>
-<div class="float-shape heart" style="top:25%; right:10%; animation-delay:1s;">♥</div>
-<div class="float-shape sparkle" style="top:60%; left:5%; animation-delay:2s;">✦</div>
-<div class="float-shape star" style="top:75%; right:8%; animation-delay:0.5s;">✧</div>
-<div class="float-shape heart" style="top:40%; left:12%; animation-delay:1.5s;">♡</div>
-
-<div class="corner-pixel top-left"></div>
-<div class="corner-pixel top-right"></div>
-<div class="corner-pixel bottom-left"></div>
-<div class="corner-pixel bottom-right"></div>
-
-<div class="pixel-ghost"></div>
-
-<div class="day-mode">
-
-<div class="page fadeInUp">
-
-  <div class="topbar">
-    <span>🌸 僕のサイト</span>
-    <span id="modeControl"><span id="nightToggle" style="cursor: pointer;">☀️</span></span>
-    <a href="index.html" class="logout-btn">Log Out</a>
-  </div>
-
-  <div class="profile">
-    <img src="Reiiq.png" alt="Reiru">
-    <div class="profile-text">
-      <h1 class="name">Reiru</h1>
-      <p>HE/HIM • 20 Years</p>
-      <p>IDN/ENG • INTJ</p>
-    </div>
-  </div>
-
-  <div class="quests">
-    <a class="quest" href="komik.html">📖 Komik<small>baca per chapter</small></a>
-    <a class="quest cv" href="cover.html">🎤 Cover Lagu<small>歌ってみた · segera</small></a>
-  </div>
-
-  <div class="accordion-item" onclick="openModal('statusModal')">
-    <div class="accordion-header">⚔️ Status (About Me)</div>
-  </div>
-
-  <div class="accordion-item like-trigger" onclick="openModal('likesModal')">
-    <div class="accordion-header">🚀 Favorites</div>
-  </div>
-
-  <div class="accordion-item like-trigger" onclick="openModal('socialModal')">
-    <div class="accordion-header">📡 Find Me On</div>
-  </div>
-
-  <div class="accordion-item like-trigger" onclick="openModal('dontModal')">
-    <div class="accordion-header">⚠️ Don't (Warning)</div>
-  </div>
-
-</div>
-
-<div class="floating" style="left:10%;">✦</div>
-<div class="floating" style="left:30%;">✧</div>
-<div class="floating" style="left:50%;">✦</div>
-<div class="floating" style="left:70%;">✧</div>
-<div class="floating" style="left:85%;">✦</div>
-
-<div class="side-nav">
-  <button class="icon-btn" onclick="openModal('imageModal')" title="Gallery">🖼️</button>
-  <button class="icon-btn" onclick="openModal('musicModal')" title="Music">🎧</button>
-  <button class="icon-btn" onclick="openModal('msgModal')" title="Message">💬</button>
-  <button class="icon-btn" onclick="openBoard()" title="Board">📌</button>
-  <button class="icon-btn" onclick="openPinModal()" title="Secret Diary">🔒</button>
-</div>
-
-<button id="fortuneBtn" onclick="openFortuneModal()">🥠</button>
-
+<audio id="bgmAudio" loop><source src="Xshotshop.mp3" type="audio/mpeg"></audio>
+<div class="cloud" style="top:16%;--d:55s"></div><div class="cloud" style="top:38%;--d:80s;--s:.7"></div>
+<header class="hud">
+  <span class="brand">♛ 僕のサイト</span>
+  <div class="hud-r"><button id="nightToggle" class="chip" title="Siang / malam">☀️</button><a href="index.html" class="chip">Log Out ⏏</a></div>
+</header>
+<main class="stage">
+  <aside class="player">
+    <div class="portrait"><img src="Reiiq.png" alt="Reiru"></div>
+    <h1 class="pix name">Reiru</h1>
+    <ul class="tags"><li>HE/HIM</li><li>20 Years</li><li>IDN/ENG</li><li>INTJ</li></ul>
+    <q>Random but friendly NPC.</q>
+  </aside>
+  <nav class="quests" aria-label="Menu">
+    <button class="tile v w2 tall" onclick="openModal('statusModal')"><i>⚔️</i><b>Status</b><small>Character stats · about me</small></button>
+    <button class="tile m" onclick="openModal('likesModal')"><i>🚀</i><b>Favorites</b><small>Yang kusuka</small></button>
+    <button class="tile s" onclick="openModal('socialModal')"><i>📡</i><b>Find Me On</b><small>Instagram &amp; X</small></button>
+    <button class="tile o w2" onclick="openModal('dontModal')"><i>⚠️</i><b>Don't</b><small>Warning system</small></button>
+    <button class="tile p" onclick="openModal('imageModal')"><i>🖼️</i><b>Gallery</b><small>Galeri gambar</small></button>
+    <button class="tile l" onclick="openModal('musicModal')"><i>🎧</i><b>Music</b><small>Playlist</small></button>
+    <button class="tile s" onclick="openModal('msgModal')"><i>💬</i><b>Kirim Pesan</b><small>Anonim</small></button>
+    <button class="tile m" onclick="openBoard()"><i>📌</i><b>Papan Pesan</b><small>Pesan publik</small></button>
+    <button class="tile v" onclick="openPinModal()"><i>🔒</i><b>Secret Diary</b><small>Pakai PIN</small></button>
+    <button class="tile p" onclick="openFortuneModal()"><i>🥠</i><b>Fortune</b><small>Ramalan harian</small></button>
+    <a class="tile l" href="komik.html"><i>📖</i><b>Komik</b><small>Baca per chapter</small></a>
+    <a class="tile o" href="cover.html"><i>🎤</i><b>Cover Lagu</b><small>歌ってみた · segera</small></a>
+  </nav>
+</main>
 <div id="animeNotif">💌 Pesanmu telah terkirim!</div>
-
-</div>
 
 <!-- ==================== MODALS ==================== -->
 
@@ -1784,5 +1734,6 @@ function crackCookie() {
   }, 1000);
 }
 </script>
+<script>document.getElementById('nightToggle').onclick=function(){this.textContent=document.body.classList.toggle('night')?'🌙':'☀️'}</script>
 </body>
 </html>

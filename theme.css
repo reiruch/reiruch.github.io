@@ -1,56 +1,67 @@
-/* Reiru Adventure theme: palet dari ilustrasi (langit biru, mint, lime, ungu, oranye+peach) */
+/* Reiru Adventure: langit biru, mint, lime, ungu, peach+oranye, gaya game pixel */
 :root{--sky1:#cfeaff;--sky2:#6fb7f5;--sky3:#2d9bff;--mint:#5ee8c0;--lime:#d2f23c;--grass:#4fc23a;--grass-dk:#0a8f3c;--violet:#5b3fd6;--orange:#ff6f0c;--peach:#ffbb73;--gold:#e8b533;--ink:#14306e;
 --cream:#f6fff4;--soft-pink:#ffbb73;--soft-lavender:#b9adff;--soft-mint:#a4f3d8;--soft-peach:#ffd9a8;--soft-sky:#bfe3fb;--soft-yellow:#eef76a;--soft-coral:#ff6f0c;--soft-sage:#9bdc6e;
---text-dark:#14306e;--text-medium:#2f5bb0;--text-light:#5f8ad0;--shadow-soft:0 4px 0 rgba(20,48,110,.25);--shadow-hover:0 7px 0 rgba(20,48,110,.3);--shadow-glow:0 0 18px rgba(255,187,115,.6);
---radius-sm:10px;--radius-md:14px;--radius-lg:18px;--radius-xl:22px}
-body{background:linear-gradient(180deg,var(--sky1),var(--sky2) 45%,var(--sky3)) fixed;font-family:'Quicksand','Nunito',sans-serif;color:var(--ink);min-height:100vh}
-body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;animation:none;background:
-radial-gradient(70px 70px at 12% 16%,#fff,rgba(255,255,255,0) 70%),
-radial-gradient(130% 34% at 10% 106%,var(--lime) 0 58%,transparent 59%),
-radial-gradient(120% 28% at 100% 108%,var(--grass) 0 58%,transparent 59%),
-radial-gradient(60% 18% at 100% 100%,var(--grass-dk) 0 60%,transparent 61%)}
-body::after{content:'';position:fixed;right:-6vw;bottom:10vh;width:min(46vw,520px);aspect-ratio:1.4;z-index:-1;pointer-events:none;background:linear-gradient(105deg,#58c040 0 46%,var(--grass-dk) 46%);clip-path:polygon(0 100%,46% 0,100% 100%)}
-/* judul pixel: isi peach + outline oranye, seperti logo Reiru Adventure */
-.pix,.profile-text h1,.modal-content h3{font-family:'Pixelify Sans',monospace;font-weight:700;color:var(--peach);-webkit-text-fill-color:var(--peach);background:none;-webkit-text-stroke:5px var(--orange);paint-order:stroke fill;text-shadow:0 4px 0 #c24a00;letter-spacing:2px;text-align:center}
-.profile-text h1{font-size:30px}.profile-text h1::after{display:none}.modal-content h3{font-size:20px;-webkit-text-stroke:4px var(--orange)}
-/* profil + modal lama: palet dan gaya game-window */
-.page,.modal-content{background:rgba(255,255,255,.92);border:3px solid var(--ink);border-radius:var(--radius-xl);box-shadow:0 6px 0 var(--ink);backdrop-filter:none}
-.page::before,.page::after{background:var(--lime);border:2px solid var(--ink);box-shadow:none}
-.profile{background:linear-gradient(135deg,#fff,#e9fff6);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
-.profile img{border:3px solid var(--ink);box-shadow:0 4px 0 var(--orange),0 0 0 3px var(--peach)}
-.topbar{border-bottom:3px dashed var(--ink);color:var(--ink)}
-.accordion-item{background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
-.accordion-item:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
-.accordion-header{background:linear-gradient(90deg,var(--soft-mint),var(--soft-sky));border:0;color:var(--ink);font-family:'Pixelify Sans',monospace;font-size:16px}
-.logout-btn,.icon-btn,#fortuneBtn{background:var(--peach);color:var(--ink);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
-.quests{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
-.quest{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;text-align:center;text-decoration:none;color:var(--ink);font:700 16px 'Pixelify Sans',monospace;background:var(--peach);border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
-.quest.cv{background:var(--mint)}.quest small{font:700 11px Quicksand,sans-serif}
-.quest:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}.quest:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-/* halaman komik, cover, dan intro */
-.wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:22px 18px 120px}
-.top{display:flex;justify-content:space-between;gap:10px;margin-bottom:26px}
-.back{font:700 14px 'Pixelify Sans',monospace;color:var(--ink);text-decoration:none;background:var(--peach);border:3px solid var(--ink);border-radius:12px;padding:8px 14px;box-shadow:0 4px 0 var(--ink)}
-.back:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.big{font-size:clamp(44px,12vw,84px);line-height:1;margin:6px 0 12px}
-.lead{text-align:center;font-weight:700;margin:0 auto 28px;max-width:44ch;background:rgba(255,255,255,.75);border-radius:14px;padding:8px 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
-.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 14px 18px;text-align:center;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.92);border:3px solid var(--ink);border-radius:var(--radius-xl);box-shadow:0 6px 0 var(--ink)}
-.card::after{content:'✚';position:absolute;top:-12px;right:-6px;rotate:45deg;font-size:24px;color:#fff3b0;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink)}
-.card h3{font:700 19px 'Pixelify Sans',monospace}.card small{font-weight:700}
-a.card{transition:transform .15s}a.card:hover{transform:translateY(-4px)}
-.num{display:grid;place-items:center;width:64px;height:64px;font:700 26px 'Pixelify Sans',monospace;background:var(--mint);border:3px solid var(--ink);border-radius:14px}
-.badge{font:700 13px 'Pixelify Sans',monospace;background:var(--lime);border:2px solid var(--ink);border-radius:99px;padding:4px 12px}
-.disc .num{width:80px;height:80px;border-radius:50%;font-size:0;background:radial-gradient(circle,var(--sky1) 0 12%,var(--ink) 13% 15%,var(--violet) 16% 62%,#2a1a6e 63%);animation:spin 6s linear infinite}
-.disc .num::after{content:'♪';font-size:26px;color:var(--peach)}@keyframes spin{to{rotate:360deg}}
-.home{display:grid;place-items:center;text-align:center;overflow:hidden}.center{position:relative;z-index:2;padding:24px}
-.crown{font-size:46px;color:var(--gold);text-shadow:0 3px 0 var(--ink);animation:bob 2.4s steps(4) infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
-.huge{font-size:clamp(46px,13vw,96px);line-height:1.05;margin:0 0 14px;animation:pop .8s steps(6) both}@keyframes pop{from{transform:scale(.6);opacity:0}}
-.blink{display:inline-block;margin:0 0 26px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.75);font:700 14px 'Pixelify Sans',monospace;animation:bl 1.6s steps(2) infinite}@keyframes bl{50%{opacity:.45}}
-.btn{font:700 20px 'Pixelify Sans',monospace;color:#fff;background:var(--orange);border:3px solid var(--ink);border-radius:14px;padding:14px 34px;box-shadow:0 6px 0 var(--ink);cursor:pointer}
-.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
-.cloud{position:fixed;left:-20vw;width:140px;height:40px;background:#fff;border-radius:40px;box-shadow:30px -14px 0 6px #fff,64px 2px 0 #fff;opacity:.85;animation:drift var(--d) linear infinite;scale:var(--s,1);z-index:0}@keyframes drift{to{left:110vw}}
+--text-dark:#14306e;--text-medium:#2f5bb0;--text-light:#4a74c0;--shadow-soft:0 4px 0 rgba(20,48,110,.25);--shadow-hover:0 7px 0 rgba(20,48,110,.3);--radius-sm:10px;--radius-md:14px;--radius-lg:18px;--radius-xl:22px;--radius-full:99px}
+body{display:block;margin:0;padding:0;min-height:100vh;background:linear-gradient(180deg,var(--sky1),var(--sky2) 48%,var(--sky3)) fixed;font:600 15px/1.6 'Quicksand','Nunito',sans-serif;color:var(--ink);overflow-x:hidden}
+body.night{--sky1:#2b3a8c;--sky2:#1f2a6e;--sky3:#141b4d}body.night::before,body.night::after{filter:brightness(.5)}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;animation:none;background:radial-gradient(70px 70px at 88% 14%,#fff,rgba(255,255,255,0) 70%),radial-gradient(130% 30% at 0% 106%,var(--lime) 0 58%,transparent 59%),radial-gradient(120% 26% at 100% 108%,var(--grass) 0 58%,transparent 59%),radial-gradient(55% 16% at 0% 100%,var(--grass-dk) 0 60%,transparent 61%)}
+body::after{content:'';position:fixed;left:-6vw;bottom:9vh;width:min(44vw,500px);aspect-ratio:1.4;z-index:-1;pointer-events:none;background:linear-gradient(255deg,#58c040 0 46%,var(--grass-dk) 46%);clip-path:polygon(0 100%,54% 0,100% 100%)}
+.pix{font-family:'Pixelify Sans',monospace;font-weight:700;color:var(--peach);-webkit-text-fill-color:var(--peach);-webkit-text-stroke:6px var(--orange);paint-order:stroke fill;text-shadow:0 5px 0 #c24a00;letter-spacing:2px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}@keyframes spin{to{rotate:360deg}}@keyframes bl{50%{opacity:.45}}@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes drift{to{left:110vw}}
+.cloud{position:fixed;left:-20vw;width:140px;height:40px;background:#fff;border-radius:40px;box-shadow:30px -14px 0 6px #fff,64px 2px 0 #fff;opacity:.85;animation:drift var(--d) linear infinite;scale:var(--s,1);z-index:0}
+/* HUD atas */
+.hud{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:rgba(255,255,255,.85);border-bottom:3px solid var(--ink);backdrop-filter:blur(6px)}
+.brand{font:700 18px 'Pixelify Sans',monospace;color:var(--ink);text-decoration:none}.hud-r{display:flex;gap:10px}
+.chip,.btn{font:700 14px 'Pixelify Sans',monospace;color:var(--ink);background:var(--peach);border:3px solid var(--ink);border-radius:10px;padding:6px 12px;box-shadow:0 3px 0 var(--ink);cursor:pointer;text-decoration:none}
+.btn{font-size:20px;color:#fff;background:var(--orange);border-radius:14px;padding:14px 26px;box-shadow:0 6px 0 var(--ink);display:flex;justify-content:space-between;gap:14px}
+.chip:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+/* profil: kartu pemain + papan misi */
+.stage,.page-wrap{position:relative;z-index:2;display:grid;grid-template-columns:290px 1fr;gap:34px;max-width:1040px;margin:0 auto;padding:96px 20px 140px;align-items:start}
+.player,.feat{position:sticky;top:92px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:46px 20px 22px;text-align:center;background:rgba(255,255,255,.9);border:3px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink)}
+.portrait{position:relative;width:190px;aspect-ratio:1;rotate:-3deg;border:4px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--orange);background:var(--sky1)}
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block}
+.portrait::before{content:'♛';position:absolute;top:-42px;left:50%;translate:-50% 0;font-size:46px;color:var(--gold);text-shadow:0 3px 0 var(--ink);animation:bob 2.4s steps(4) infinite}
+.name{font-size:46px;line-height:1;margin:10px 0 0}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;list-style:none;margin:0;padding:0}
+.tags li,.badge{font:700 12px 'Pixelify Sans',monospace;background:var(--lime);border:2px solid var(--ink);border-radius:99px;padding:3px 10px}
+.player q{font-size:13px;font-style:italic;font-weight:700}
+.quests{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(120px,auto);gap:16px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;text-align:left;color:var(--ink);text-decoration:none;font:inherit;background:var(--c,#fff);border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.tile i{position:absolute;top:10px;left:12px;font-size:30px;font-style:normal}
+.tile b{font:700 17px 'Pixelify Sans',monospace}.tile small{font-size:12px;font-weight:700;opacity:.85}
+.tile:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 10px 0 var(--ink)}.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.m{--c:var(--mint)}.p{--c:var(--peach)}.l{--c:var(--lime)}.s{--c:#8ee0fb}.o{--c:var(--orange)}.v{--c:var(--violet);color:#fff}.v i{filter:drop-shadow(0 2px 0 var(--ink))}
+.w2{grid-column:span 2}.tall{grid-row:span 2}.tall i{font-size:64px}.tall b{font-size:28px}
+/* jendela popup */
+.modal{background:rgba(20,48,110,.55);backdrop-filter:blur(4px)}
+.modal-content{background:#fffdf3;border:3px solid var(--ink);border-radius:18px;box-shadow:0 8px 0 var(--ink);padding:0 22px 26px;overflow:hidden}
+.modal-content h3{margin:0 -22px 20px;padding:14px 56px 12px 22px;text-align:left;background:var(--violet);color:#fff;-webkit-text-fill-color:#fff;font:700 18px 'Pixelify Sans',monospace;text-shadow:2px 2px 0 var(--ink);letter-spacing:1px}
+.close{top:9px;right:12px;width:34px;height:34px;border-radius:8px;background:var(--peach);color:var(--ink);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font:700 15px 'Pixelify Sans',monospace}
+.modal .icon-btn{background:var(--peach);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);color:var(--ink)}
+#animeNotif{background:var(--lime);border:3px solid var(--ink);color:var(--ink)}
+.floating{color:#fff;filter:drop-shadow(0 2px 0 var(--ink))}
+/* halaman komik + cover */
+.feat{padding-top:26px}.feat h1{font-size:56px;line-height:1;margin:6px 0}.feat p{margin:0;font-weight:700}
+.poster{position:relative;display:grid;place-items:center;width:100%;max-width:230px;aspect-ratio:3/4;border:4px solid var(--ink);border-radius:14px;background:linear-gradient(170deg,var(--sky2),var(--mint) 70%,var(--lime));box-shadow:0 8px 0 var(--ink);font:700 64px 'Pixelify Sans',monospace;color:#fff;text-shadow:3px 3px 0 var(--ink)}
+.poster em{position:absolute;bottom:22px;left:-14px;right:-14px;padding:6px;rotate:-6deg;text-align:center;font:700 16px 'Pixelify Sans',monospace;font-style:normal;color:var(--ink);text-shadow:none;background:var(--peach);border:3px solid var(--ink)}
+.vinyl{width:210px;aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);background:radial-gradient(circle,var(--peach) 0 14%,var(--ink) 15% 17%,var(--violet) 18% 64%,#2a1a6e 65%);box-shadow:0 8px 0 var(--ink);animation:spin 7s linear infinite}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;padding:14px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.92);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);transition:transform .15s}
+a.row:hover{transform:translateX(6px)}
+.row .n{display:grid;place-items:center;width:56px;height:56px;font:700 22px 'Pixelify Sans',monospace;background:var(--mint);border:3px solid var(--ink);border-radius:12px}
+.row h3{margin:0;font:700 18px 'Pixelify Sans',monospace}.row small{font-weight:700}
+/* layar judul */
+.title{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;max-width:1040px;margin:0 auto;padding:30px 24px 150px}
+.tag{display:inline-block;font:700 14px 'Pixelify Sans',monospace;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:5px 14px;box-shadow:0 3px 0 var(--ink)}
+.title h1{font-size:clamp(52px,10vw,116px);line-height:.95;margin:10px 0 16px;rotate:-3deg;transform-origin:left;animation:pop .8s steps(6) both}
+.blink{display:inline-block;margin:0;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.8);font:700 14px 'Pixelify Sans',monospace;animation:bl 1.6s steps(2) infinite}
+.menu{display:grid;gap:12px;max-width:320px;margin-top:26px}
+.pcard{justify-self:center;margin:0;width:min(330px,78vw);rotate:4deg;padding:14px 14px 16px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 10px 0 var(--ink)}
+.pcard::before{content:'♛';display:block;text-align:center;font-size:40px;line-height:1;color:var(--gold);text-shadow:0 3px 0 var(--ink);animation:bob 2.4s steps(4) infinite}
+.pcard img{width:100%;aspect-ratio:1;object-fit:cover;border:3px solid var(--ink);border-radius:12px;display:block}
+.pcard figcaption{margin-top:10px;text-align:center;font:700 16px 'Pixelify Sans',monospace}
 #fade{position:fixed;inset:0;background:var(--sky1);opacity:0;pointer-events:none;transition:opacity .8s;z-index:99}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
-@media(max-width:480px){.quests{grid-template-columns:1fr}}
+@media(max-width:820px){.stage,.page-wrap,.title{grid-template-columns:1fr;padding-top:84px}.player,.feat{position:static}.quests{grid-template-columns:repeat(2,1fr)}.tall,.w2{grid-column:span 2}.tall{grid-row:auto}.tall i{font-size:44px}.pcard{order:-1;width:200px}.title{padding-top:70px}.menu{max-width:none}}
+@media(max-width:520px){.row{grid-template-columns:48px 1fr}.row .n{width:48px;height:48px}.row .badge{grid-column:1/-1;justify-self:start}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

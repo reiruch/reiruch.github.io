@@ -1,16 +1,19 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Welcome ♡ Reiru</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="theme.css"></head>
-<body class="home">
-<div class="cloud" style="top:12%;--d:48s"></div><div class="cloud" style="top:30%;--d:72s;--s:.7"></div>
+<body>
+<div class="cloud" style="top:14%;--d:50s"></div><div class="cloud" style="top:34%;--d:75s;--s:.7"></div>
 <audio id="sfx" src="Klik.mp3"></audio>
-<main class="center"><div class="crown">♛</div>
-<h1 class="pix huge">REIRU'S<br>WORLD</h1>
-<p class="blink">Press Start to Enter</p><br>
-<button id="go" class="btn">ENTER WORLD ➤</button></main>
+<main class="title">
+<section><span class="tag">♛ WELCOME TO</span>
+<h1 class="pix">REIRU'S<br>WORLD</h1>
+<p class="blink">Press Start to Enter</p>
+<div class="menu"><button id="go" class="btn">ENTER WORLD <span>➤</span></button></div></section>
+<figure class="pcard"><img src="Reiiq.png" alt="Reiru"><figcaption>PLAYER 1 · REIRU</figcaption></figure>
+</main>
 <div id="fade"></div>
 <script>
 const b=document.getElementById('go');
-function go(){if(b.dataset.on)return;b.dataset.on=1;b.textContent='Loading... ⟳';
+function go(){if(b.dataset.on)return;b.dataset.on=1;b.innerHTML='Loading... <span>⟳</span>';
 const s=document.getElementById('sfx');s.volume=.5;s.play().catch(()=>{});
 document.getElementById('fade').style.opacity=1;setTimeout(()=>location.href='profile.html',800)}
 b.onclick=go;addEventListener('keydown',e=>{if(e.code=='Enter'||e.code=='Space'){e.preventDefault();go()}});
